@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mario Pérez Castillo · Técnico Agropecuario</title>
+<meta name="description" content="Mario Mauricio Pérez Castillo — Técnico Agropecuario con más de 9 años de experiencia en riego tecnificado, aplicaciones fitosanitarias y logística agrícola.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=Archivo:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bark:#2b2419;
+    --soil:#3d3527;
+    --olive:#6b7a3a;
+    --olive-deep:#4a5526;
+    --leaf:#8a9b4a;
+    --cream:#f4efe4;
+    --paper:#ece5d3;
+    --clay:#b06d3f;
+    --ink:#211c14;
+    --muted:#7a7060;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:'Archivo',sans-serif;
+    background:var(--cream);
+    color:var(--ink);
+    line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  ::selection{background:var(--olive);color:var(--cream);}
+
+  /* ---- grain texture overlay ---- */
+  body::before{
+    content:"";
+    position:fixed;inset:0;
+    pointer-events:none;
+    z-index:9999;
+    opacity:.035;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  .wrap{max-width:1080px;margin:0 auto;padding:0 32px;}
+
+  /* ---------- HERO ---------- */
+  header.hero{
+    position:relative;
+    background:var(--bark);
+    color:var(--cream);
+    padding:120px 0 100px;
+    overflow:hidden;
+  }
+  header.hero::after{
+    content:"";
+    position:absolute;
+    right:-180px;top:-120px;
+    width:560px;height:560px;
+    background:radial-gradient(circle,var(--olive-deep) 0%,transparent 68%);
+    opacity:.55;
+  }
+  .hero-tag{
+    font-size:.78rem;
+    letter-spacing:.32em;
+    text-transform:uppercase;
+    color:var(--leaf);
+    font-weight:600;
+    margin-bottom:24px;
+    opacity:0;animation:rise .8s .1s forwards;
+  }
+  .hero h1{
+    font-family:'Fraunces',serif;
+    font-weight:500;
+    font-size:clamp(3rem,8vw,6rem);
+    line-height:1.02;
+    letter-spacing:-.02em;
+    margin-bottom:28px;
+    opacity:0;animation:rise .8s .25s forwards;
+  }
+  .hero h1 em{font-style:italic;color:var(--leaf);}
+  .hero-sub{
+    font-size:clamp(1.05rem,2vw,1.35rem);
+    max-width:620px;
+    color:#d8d0bd;
+    margin-bottom:40px;
+    opacity:0;animation:rise .8s .4s forwards;
+  }
+  .hero-meta{
+    display:flex;flex-wrap:wrap;gap:14px 28px;
+    font-size:.95rem;
+    opacity:0;animation:rise .8s .55s forwards;
+  }
+  .hero-meta a,.hero-meta span{
+    color:var(--cream);text-decoration:none;
+    display:flex;align-items:center;gap:9px;
+    border-bottom:1px solid transparent;
+    transition:border-color .25s,color .25s;
+  }
+  .hero-meta a:hover{border-color:var(--leaf);color:var(--leaf);}
+  .hero-meta .dot{width:6px;height:6px;background:var(--clay);border-radius:50%;}
+
+  @keyframes rise{to{opacity:1;transform:translateY(0);}}
+  .hero-tag,.hero h1,.hero-sub,.hero-meta{transform:translateY(24px);}
+
+  /* ---------- STATS BAND ---------- */
+  .stats{
+    background:var(--olive-deep);
+    color:var(--cream);
+    padding:0;
+  }
+  .stats-grid{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+  }
+  .stat{
+    padding:44px 24px;
+    text-align:center;
+    border-right:1px solid rgba(244,239,228,.14);
+  }
+  .stat:last-child{border-right:none;}
+  .stat .num{
+    font-family:'Fraunces',serif;
+    font-size:2.9rem;
+    font-weight:500;
+    line-height:1;
+    color:var(--cream);
+  }
+  .stat .num small{font-size:1.3rem;color:var(--leaf);}
+  .stat .lbl{
+    font-size:.8rem;
+    letter-spacing:.08em;
+    text-transform:uppercase;
+    color:#c3c9a6;
+    margin-top:10px;
+  }
+
+  /* ---------- SECTIONS ---------- */
+  section{padding:96px 0;}
+  .sec-head{
+    display:flex;align-items:baseline;gap:18px;
+    margin-bottom:48px;
+  }
+  .sec-num{
+    font-family:'Fraunces',serif;
+    font-size:1rem;
+    color:var(--clay);
+    font-weight:600;
+  }
+  .sec-title{
+    font-family:'Fraunces',serif;
+    font-size:clamp(1.9rem,4vw,2.8rem);
+    font-weight:500;
+    letter-spacing:-.01em;
+  }
+  .sec-line{flex:1;height:1px;background:#cdc4ac;}
+
+  /* about */
+  .about-grid{
+    display:grid;grid-template-columns:1.4fr 1fr;gap:56px;
+  }
+  .about-text p{
+    font-size:1.12rem;color:var(--soil);margin-bottom:20px;
+  }
+  .about-text p:first-child{
+    font-family:'Fraunces',serif;
+    font-size:1.4rem;
+    font-style:italic;
+    color:var(--olive-deep);
+    line-height:1.5;
+  }
+  .about-card{
+    background:var(--bark);
+    color:var(--cream);
+    padding:36px;
+    align-self:start;
+  }
+  .about-card h3{
+    font-family:'Fraunces',serif;font-weight:500;
+    font-size:1.25rem;margin-bottom:20px;color:var(--leaf);
+  }
+  .about-card ul{list-style:none;}
+  .about-card li{
+    padding:11px 0;
+    border-bottom:1px solid rgba(244,239,228,.13);
+    font-size:.96rem;
+    display:flex;justify-content:space-between;gap:16px;
+  }
+  .about-card li:last-child{border-bottom:none;}
+  .about-card li span:last-child{color:#bdb8a4;text-align:right;}
+
+  /* skills */
+  .skills{background:var(--paper);}
+  .skill-grid{
+    display:grid;grid-template-columns:repeat(2,1fr);gap:20px;
+  }
+  .skill{
+    background:var(--cream);
+    border-left:3px solid var(--olive);
+    padding:24px 26px;
+    transition:transform .3s,box-shadow .3s;
+  }
+  .skill:hover{
+    transform:translateX(6px);
+    box-shadow:-6px 8px 0 rgba(43,36,25,.08);
+  }
+  .skill h4{
+    font-family:'Fraunces',serif;font-weight:600;
+    font-size:1.12rem;margin-bottom:7px;color:var(--bark);
+  }
+  .skill p{font-size:.95rem;color:var(--muted);}
+
+  /* experience timeline */
+  .timeline{position:relative;}
+  .job{
+    display:grid;
+    grid-template-columns:200px 1fr;
+    gap:40px;
+    padding:36px 0;
+    border-top:1px solid #cdc4ac;
+  }
+  .job:last-child{border-bottom:1px solid #cdc4ac;}
+  .job-when{position:relative;}
+  .job-date{
+    font-family:'Archivo',sans-serif;
+    font-weight:600;font-size:.82rem;
+    letter-spacing:.06em;text-transform:uppercase;
+    color:var(--clay);
+  }
+  .job-now{
+    display:inline-block;margin-top:8px;
+    font-size:.72rem;letter-spacing:.05em;
+    background:var(--olive);color:var(--cream);
+    padding:3px 10px;border-radius:20px;text-transform:uppercase;font-weight:600;
+  }
+  .job-role{
+    font-family:'Fraunces',serif;font-weight:500;
+    font-size:1.45rem;color:var(--bark);line-height:1.2;
+  }
+  .job-co{
+    font-size:.98rem;color:var(--olive-deep);font-weight:600;
+    margin:4px 0 16px;
+  }
+  .job ul{list-style:none;}
+  .job li{
+    position:relative;padding-left:22px;margin-bottom:9px;
+    font-size:1rem;color:var(--soil);
+  }
+  .job li::before{
+    content:"";position:absolute;left:0;top:.62em;
+    width:8px;height:8px;background:var(--leaf);
+    transform:rotate(45deg);
+  }
+
+  /* contact */
+  .contact{
+    background:var(--bark);color:var(--cream);
+    text-align:center;
+  }
+  .contact .sec-title{color:var(--cream);}
+  .contact-lead{
+    font-family:'Fraunces',serif;
+    font-size:clamp(1.8rem,4vw,2.8rem);
+    font-weight:500;line-height:1.25;
+    max-width:680px;margin:0 auto 14px;
+  }
+  .contact-lead em{font-style:italic;color:var(--leaf);}
+  .contact-note{color:#bdb8a4;margin-bottom:44px;}
+  .contact-actions{
+    display:flex;flex-wrap:wrap;gap:18px;justify-content:center;
+  }
+  .btn{
+    display:inline-flex;align-items:center;gap:10px;
+    font-weight:600;font-size:.98rem;
+    padding:16px 30px;text-decoration:none;
+    transition:transform .25s,background .25s,color .25s;
+  }
+  .btn-primary{background:var(--leaf);color:var(--bark);}
+  .btn-primary:hover{background:var(--cream);transform:translateY(-3px);}
+  .btn-ghost{
+    border:1px solid rgba(244,239,228,.35);color:var(--cream);
+  }
+  .btn-ghost:hover{border-color:var(--leaf);color:var(--leaf);transform:translateY(-3px);}
+
+  footer{
+    background:var(--ink);color:#8c8472;
+    text-align:center;padding:34px 0;
+    font-size:.85rem;letter-spacing:.04em;
+  }
+
+  /* reveal on scroll */
+  .reveal{opacity:0;transform:translateY(34px);transition:opacity .7s ease,transform .7s ease;}
+  .reveal.in{opacity:1;transform:translateY(0);}
+
+  @media(max-width:760px){
+    header.hero{padding:88px 0 72px;}
+    section{padding:64px 0;}
+    .stats-grid{grid-template-columns:repeat(2,1fr);}
+    .stat{border-bottom:1px solid rgba(244,239,228,.14);}
+    .about-grid{grid-template-columns:1fr;gap:36px;}
+    .skill-grid{grid-template-columns:1fr;}
+    .job{grid-template-columns:1fr;gap:14px;}
+    .sec-head{flex-wrap:wrap;gap:10px;}
+    .wrap{padding:0 22px;}
+  }
+</style>
+</head>
+<body>
+
+<!-- ============ HERO ============ -->
+<header class="hero">
+  <div class="wrap">
+    <div class="hero-tag">Técnico Agropecuario · Región de Atacama</div>
+    <h1>Mario Mauricio<br>Pérez <em>Castillo</em></h1>
+    <p class="hero-sub">Más de 9 años cultivando eficiencia en el campo: riego tecnificado, aplicaciones fitosanitarias y logística agrícola para producción de exportación.</p>
+    <div class="hero-meta">
+      <span><span class="dot"></span>Tierra Amarilla, Copiapó</span>
+      <a href="tel:+56959554490">+56 9 5955 4490</a>
+      <a href="mailto:magrocast@gmail.com">magrocast@gmail.com</a>
+      <span><span class="dot"></span>Disponible para traslado en todo Chile</span>
+    </div>
+  </div>
+</header>
+
+<!-- ============ STATS ============ -->
+<div class="stats">
+  <div class="wrap">
+    <div class="stats-grid">
+      <div class="stat"><div class="num">9<small>+</small></div><div class="lbl">Años de experiencia</div></div>
+      <div class="stat"><div class="num">180<small>+</small></div><div class="lbl">Operarios liderados</div></div>
+      <div class="stat"><div class="num">179<small>ha</small></div><div class="lbl">Predio a cargo hoy</div></div>
+      <div class="stat"><div class="num">9.000</div><div class="lbl">Cajas/día gestionadas</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ ABOUT ============ -->
+<section id="perfil">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="sec-num">01</span>
+      <h2 class="sec-title">Perfil</h2>
+      <span class="sec-line"></span>
+    </div>
+    <div class="about-grid">
+      <div class="about-text reveal">
+        <p>Profesional del agro orientado a que cada hectárea rinda lo que debe — con el equipo, los datos y los procesos alineados.</p>
+        <p>Técnico Agropecuario especializado en la gestión de riego tecnificado, aplicaciones fitosanitarias, logística y bodegaje para cultivos de exportación. He liderado equipos de hasta 180 operarios en producción de uva de mesa, cerezos y ciruelos.</p>
+        <p>Mi enfoque combina la mejora continua con el cumplimiento estricto de buenas prácticas y estándares de calidad corporativos. Cuento con credencial SAG vigente para la aplicación de plaguicidas.</p>
+      </div>
+      <div class="about-card reveal">
+        <h3>Antecedentes</h3>
+        <ul>
+          <li><span>Formación</span><span>Técnico Agropecuario, Escuela Agrícola Salesiana de Catemu</span></li>
+          <li><span>Credencial SAG</span><span>Aplicador de plaguicidas · vigente 2027</span></li>
+          <li><span>Licencias</span><span>Conducir Clase B y C</span></li>
+          <li><span>Ubicación</span><span>Tierra Amarilla, Copiapó</span></li>
+          <li><span>Disponibilidad</span><span>Traslado a cualquier región</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SKILLS ============ -->
+<section id="habilidades" class="skills">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="sec-num">02</span>
+      <h2 class="sec-title">Áreas de experiencia</h2>
+      <span class="sec-line"></span>
+    </div>
+    <div class="skill-grid">
+      <div class="skill reveal"><h4>Riego tecnificado</h4><p>Programación con sistema Agrónic, telemetría, control de líneas de goteo y microaspersión.</p></div>
+      <div class="skill reveal"><h4>Aplicaciones fitosanitarias</h4><p>Diseño de programas fitosanitarios y calendarios de aplicación foliar anual.</p></div>
+      <div class="skill reveal"><h4>Logística y bodegaje</h4><p>Abastecimiento, almacenaje y despacho de insumos, agroquímicos, fertilizantes y EPP.</p></div>
+      <div class="skill reveal"><h4>Gestión de packing</h4><p>Operación de packing tradicional y modular de uva de mesa para exportación.</p></div>
+      <div class="skill reveal"><h4>Liderazgo de equipos</h4><p>Conducción de tractoristas, supervisoras y operarios; planificación de labores diarias.</p></div>
+      <div class="skill reveal"><h4>Sistemas y registros</h4><p>Manejo de ERP, sistemas de facturación, control de registros y Microsoft Office.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ EXPERIENCE ============ -->
+<section id="experiencia">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="sec-num">03</span>
+      <h2 class="sec-title">Trayectoria</h2>
+      <span class="sec-line"></span>
+    </div>
+    <div class="timeline">
+
+      <div class="job reveal">
+        <div class="job-when">
+          <div class="job-date">Dic 2024 — Hoy</div>
+          <div class="job-now">Actual</div>
+        </div>
+        <div>
+          <div class="job-role">Encargado de Aplicaciones</div>
+          <div class="job-co">Agrícola UAC Ltda.</div>
+          <ul>
+            <li>Lidero las aplicaciones foliares de un predio de 179 hectáreas de uva de mesa, dirigiendo al equipo de tractoristas.</li>
+            <li>Gestiono la maquinaria agrícola y la logística de los procesos de cosecha y packing bajo parrón.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="job reveal">
+        <div class="job-when">
+          <div class="job-date">Sep 2023 — Dic 2024</div>
+        </div>
+        <div>
+          <div class="job-role">Encargado de Riego</div>
+          <div class="job-co">Global Talsa Ag Panquehue SpA</div>
+          <ul>
+            <li>Supervisé el riego de 70 hectáreas de cerezos y ciruelos en formación, garantizando el cumplimiento del programa hídrico.</li>
+            <li>Programé los riegos mediante el sistema tecnificado Agrónic, operando equipos con telemetría y alta tecnología.</li>
+            <li>Lideré al equipo de caseteros, aplicadores y verificadores, controlando líneas de goteo y microaspersión.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="job reveal">
+        <div class="job-when">
+          <div class="job-date">Mar 2022 — Ago 2023</div>
+        </div>
+        <div>
+          <div class="job-role">Encargado de Riego y Aplicaciones</div>
+          <div class="job-co">Frutícola Río Blanco SpA</div>
+          <ul>
+            <li>Supervisé el programa de riego de 80 hectáreas de cerezo y uva de mesa, liderando al personal operario.</li>
+            <li>Controlé la aplicación foliar de fitosanitarios y nutrientes, coordinando el calendario anual con el equipo técnico.</li>
+            <li>Lideré el embalaje de uva de exportación dirigiendo a 4 supervisoras y más de 180 operarios.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="job reveal">
+        <div class="job-when">
+          <div class="job-date">Mar 2017 — Nov 2021</div>
+        </div>
+        <div>
+          <div class="job-role">Jefe de Bodega y Logística</div>
+          <div class="job-co">Agrícola Millahue Ltda.</div>
+          <ul>
+            <li>Controlé los insumos y herramientas de 2 campos de uva de mesa de exportación con 150 hectáreas en producción.</li>
+            <li>Administré la bodega de packing con producción diaria de hasta 9.000 cajas embaladas.</li>
+            <li>Implementé buenas prácticas agrícolas, control de registros, control de mermas y mejora continua de procesos.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="job reveal">
+        <div class="job-when">
+          <div class="job-date">May 2016 — Mar 2017</div>
+        </div>
+        <div>
+          <div class="job-role">Encargado de Proyecto y Capataz</div>
+          <div class="job-co">Agrícola Millahue Ltda.</div>
+          <ul>
+            <li>Lideré la plantación de 20 hectáreas de variedades patentadas de uva de mesa desde cero, incluyendo terreno, estructura y riego.</li>
+            <li>Supervisé en terreno labores de poda, cosecha y equipos de tractoristas y packing.</li>
+            <li>Desarrollé el programa fitosanitario y el calendario de aplicaciones foliares del campo.</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<section id="contacto" class="contact">
+  <div class="wrap">
+    <div class="sec-head reveal" style="justify-content:center;">
+      <span class="sec-num">04</span>
+      <h2 class="sec-title">Conversemos</h2>
+    </div>
+    <p class="contact-lead reveal">¿Buscas a alguien que haga rendir <em>cada hectárea</em>?</p>
+    <p class="contact-note reveal">Disponible para nuevas oportunidades en todo Chile.</p>
+    <div class="contact-actions reveal">
+      <a class="btn btn-primary" href="mailto:magrocast@gmail.com">Escríbeme un correo</a>
+      <a class="btn btn-ghost" href="tel:+56959554490">Llámame · +56 9 5955 4490</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  © <span id="year"></span> Mario Mauricio Pérez Castillo · Técnico Agropecuario
+</footer>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+    });
+  },{threshold:0.12});
+  document.querySelectorAll('.reveal').forEach((el,i)=>{
+    el.style.transitionDelay = (i%4)*0.08 + 's';
+    io.observe(el);
+  });
+</script>
+
+</body>
+</html>
